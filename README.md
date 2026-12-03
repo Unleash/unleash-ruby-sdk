@@ -593,7 +593,7 @@ You can also run `bin/console` for an interactive prompt that will allow you to 
 This SDK is also built against the Unleash Client Specification tests.
 To run the Ruby SDK against this test suite, you'll need to have a copy on your machine, you can clone the repository directly using:
 
-`git clone --branch v$(ruby echo_client_spec_version.rb) https://github.com/Unleash/client-specification.git`
+`git clone --branch v$(bundle exec ruby echo_client_spec_version.rb) https://github.com/Unleash/client-specification.git`
 
 After doing this, `bundle exec rake spec` will also run the client specification tests.
 

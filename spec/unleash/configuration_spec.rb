@@ -1,5 +1,7 @@
 require "unleash/configuration"
 require "securerandom"
+require "json"
+require "yggdrasil_engine"
 
 RSpec.describe Unleash do
   describe 'Configuration' do
@@ -153,11 +155,19 @@ RSpec.describe Unleash do
           'UNLEASH-INSTANCEID' => config.instance_id,
           'UNLEASH-CONNECTION-ID' => fixed_uuid,
           'UNLEASH-SDK' => "unleash-ruby-sdk:#{Unleash::VERSION}",
-          'Unleash-Client-Spec' => '6.0.1',
+          'Unleash-Client-Spec' => YggdrasilEngine.get_spec_version,
           'User-Agent' => "UnleashClientRuby/#{Unleash::VERSION} #{RUBY_ENGINE}/#{RUBY_VERSION} [#{RUBY_PLATFORM}]"
         }
       )
       expect(custom_headers_proc).to have_received(:call).exactly(1).times
+    end
+
+    it "should report the engine's spec version, which is the spec under test" do
+      spec_under_test = JSON.parse(File.read('client-specification/package.json')).fetch('version')
+      config = Unleash::Configuration.new(url: 'https://testurl/api', app_name: 'test-app')
+
+      expect(config.http_headers['Unleash-Client-Spec']).to eq(YggdrasilEngine.get_spec_version)
+      expect(YggdrasilEngine.get_spec_version).to eq(spec_under_test)
     end
 
     it "should not accept invalid custom_http_headers via yield" do
