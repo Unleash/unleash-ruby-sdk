@@ -46,6 +46,12 @@ jobs:
       - lint
     steps:
       - uses: actions/checkout@v4
+      - name: Set up Java for JRuby
+        if: startsWith(matrix.ruby-version, 'jruby')
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
       - name: Set up Ruby ${{ matrix.ruby-version }}
         uses: ruby/setup-ruby@v1
         with:
