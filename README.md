@@ -609,9 +609,9 @@ To release a new version, follow these steps:
      - If the update includes a major or minor version change, update the [Installation section](#installation) in [README.md](README.md).
      - Update [CHANGELOG.md](CHANGELOG.md) following the format on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 3. Commit changes:
-     - Commit the changes with a message like: `chore: bump version to x.y.z.`
+     - Commit the changes with a message like: `chore: bump version to x.y.z.` and merge them to `main`.
 4. Release the gem:
-   	- On the `main` branch, run `bundle exec rake release` to create a git tag for the new version, push commits and tags to origin, and publish `.gem` file to [rubygems.org](https://rubygems.org).
+     - Run the [Release](.github/workflows/release.yml) workflow on the `main` branch (Actions → Release → Run workflow). It runs `bundle exec rake release`, which creates and pushes the `vx.y.z` tag and publishes the `.gem` file to [rubygems.org](https://rubygems.org) using [trusted publishing](https://guides.rubygems.org/trusted-publishing/).
 
 ## Contributing
 
