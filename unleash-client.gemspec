@@ -23,7 +23,7 @@ Gem::Specification.new do |spec|
   spec.require_paths = ["lib"]
   spec.required_ruby_version = ">= 2.7"
 
-  spec.add_dependency "ld-eventsource", "2.2.4" unless RUBY_ENGINE == 'jruby'
+  spec.add_dependency "ld-eventsource", ">= 2.2.4", "< 3" unless RUBY_ENGINE == 'jruby'
   spec.add_dependency "yggdrasil-engine", "~> 1.3.3"
 
   spec.add_dependency "base64", "~> 0.3.0"
@@ -33,7 +33,7 @@ Gem::Specification.new do |spec|
   spec.add_development_dependency "rake", "~> 12.3"
   spec.add_development_dependency "rspec", "~> 3.12"
   spec.add_development_dependency "rspec-json_expectations", "~> 2.2"
-  spec.add_development_dependency "webmock", "~> 3.18.1"
+  spec.add_development_dependency "webmock", "~> 3.26", ">= 3.26.2"
 
   # rubocop:disable Gemspec/RubyVersionGlobalsUsage, Style/IfUnlessModifier
   if Gem::Version.new(RUBY_VERSION) > Gem::Version.new('3.0')
